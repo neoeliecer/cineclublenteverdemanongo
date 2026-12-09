@@ -1,0 +1,295 @@
+/* =========================================================
+   Lente Verde Mañongo · Cineclub DocuLab
+   Hoja de estilos principal
+   ========================================================= */
+
+:root {
+  --verde-900: #08281c;
+  --verde-800: #0c3527;
+  --verde-700: #11452f;
+  --verde-500: #1f7a4d;
+  --verde-400: #2ea36a;
+  --verde-300: #6fd39b;
+  --lima: #b6e04a;
+  --crema: #f6f4ec;
+  --crema-2: #eceadf;
+  --tinta: #10201a;
+  --texto: #2c3a34;
+  --texto-suave: #5d6b64;
+  --borde: rgba(16, 32, 26, .14);
+
+  --sombra: 0 18px 45px -22px rgba(8, 40, 28, .55);
+  --radio: 18px;
+  --max: 1140px;
+
+  --fuente-titulo: "Archivo Black", system-ui, sans-serif;
+  --fuente-texto: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  color: var(--texto);
+  background: var(--crema);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--verde-500); }
+
+h1, h2, h3 { font-family: var(--fuente-titulo); font-weight: 400; line-height: 1.05; margin: 0; }
+
+.contenedor { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 200;
+  background: var(--verde-800); color: #fff; padding: .75rem 1.25rem; border-radius: 0 0 10px 0;
+}
+.skip-link:focus { left: 0; }
+
+:focus-visible { outline: 3px solid var(--lima); outline-offset: 3px; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(246, 244, 236, .88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--borde);
+}
+
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .7rem; }
+
+.marca { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: inherit; }
+.marca-logo { flex: none; }
+.marca-texto { display: flex; flex-direction: column; line-height: 1.15; }
+.marca-texto strong { font-family: var(--fuente-titulo); font-size: .95rem; letter-spacing: .01em; color: var(--verde-900); }
+.marca-texto small { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--verde-500); font-weight: 600; }
+
+.nav { display: flex; gap: 1.6rem; }
+.nav a {
+  text-decoration: none; color: var(--texto); font-weight: 500; font-size: .93rem;
+  padding: .35rem 0; position: relative;
+}
+.nav a::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 0;
+  background: var(--verde-400); transition: width .25s ease;
+}
+.nav a:hover::after, .nav a:focus-visible::after { width: 100%; }
+
+.menu-btn {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+  background: none; border: 0; padding: .6rem; border-radius: 10px;
+}
+.menu-btn span { width: 24px; height: 2px; background: var(--verde-900); transition: transform .25s, opacity .25s; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- Portada ---------- */
+.portada {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(182, 224, 74, .28), transparent 60%),
+    linear-gradient(160deg, var(--verde-900) 0%, var(--verde-800) 55%, var(--verde-700) 100%);
+  color: var(--crema);
+  padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5.5rem);
+}
+
+.portada-inner { position: relative; z-index: 2; text-align: center; }
+
+.descriptor {
+  font-size: .78rem; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--verde-300); font-weight: 600; margin: 0 0 1.5rem;
+}
+
+.titulo-principal { font-size: clamp(2.9rem, 11vw, 6.6rem); letter-spacing: -.02em; }
+.titulo-linea { display: block; }
+.titulo-linea.uno { color: var(--crema); }
+.titulo-linea.dos {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--lima);
+  text-stroke: 2px var(--lima);
+}
+
+.subtitulo {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.15rem, 3.4vw, 1.9rem);
+  color: var(--lima);
+  margin: 1rem 0 0;
+  letter-spacing: .04em;
+}
+
+.bajada {
+  max-width: 640px; margin: 1.6rem auto 0;
+  color: rgba(246, 244, 236, .84); font-size: clamp(1rem, 2.2vw, 1.12rem);
+}
+.bajada strong { color: #fff; font-weight: 600; }
+
+.portada-acciones { display: flex; flex-wrap: wrap; gap: .9rem; justify-content: center; margin-top: 2.3rem; }
+
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 600; font-size: .95rem;
+  padding: .9rem 1.7rem; border-radius: 999px; transition: transform .2s, box-shadow .2s, background .2s, color .2s;
+}
+.btn-primario { background: var(--lima); color: var(--verde-900); box-shadow: 0 12px 30px -14px rgba(182, 224, 74, .9); }
+.btn-primario:hover { transform: translateY(-3px); }
+.btn-secundario { color: var(--crema); border: 1.5px solid rgba(246, 244, 236, .45); }
+.btn-secundario:hover { background: rgba(246, 244, 236, .12); transform: translateY(-3px); }
+
+.portada-datos {
+  list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+  gap: clamp(1.5rem, 6vw, 4rem); margin: 3.2rem 0 0; padding: 0;
+}
+.portada-datos li { display: flex; flex-direction: column; }
+.dato-valor { font-family: var(--fuente-titulo); font-size: 1.35rem; color: var(--lima); }
+.dato-etiqueta { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(246, 244, 236, .6); }
+
+.portada-halo {
+  position: absolute; inset: auto -10% -60% -10%; height: 420px;
+  background: radial-gradient(closest-side, rgba(182, 224, 74, .16), transparent);
+  z-index: 1;
+}
+
+/* ---------- Secciones ---------- */
+.seccion { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+
+.seccion-cabecera { max-width: 660px; margin-bottom: clamp(2.2rem, 5vw, 3.4rem); }
+.seccion-cabecera:has(+ .contacto-tarjetas) { margin-inline: auto; text-align: center; }
+
+.seccion-ojo {
+  font-size: .75rem; letter-spacing: .26em; text-transform: uppercase;
+  color: var(--verde-500); font-weight: 700; margin: 0 0 .7rem;
+}
+.seccion-titulo { font-size: clamp(2rem, 5.5vw, 3.3rem); color: var(--verde-900); letter-spacing: -.02em; }
+.seccion-bajada { color: var(--texto-suave); margin: 1rem 0 0; }
+
+/* ---------- Cartelera ---------- */
+.cartelera { display: grid; gap: 1.2rem; }
+
+.pelicula {
+  display: grid; grid-template-columns: 92px 1fr; gap: 1.4rem; align-items: start;
+  background: #fff; border: 1px solid var(--borde); border-radius: var(--radio);
+  padding: 1.5rem 1.6rem; box-shadow: var(--sombra);
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.pelicula:hover { transform: translateY(-4px); box-shadow: 0 26px 55px -26px rgba(8, 40, 28, .6); border-color: var(--verde-300); }
+
+.pelicula-fecha {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--verde-800); color: var(--crema);
+  border-radius: 14px; padding: .8rem .4rem; min-height: 92px;
+}
+.pelicula-fecha .dia { font-family: var(--fuente-titulo); font-size: 2rem; line-height: 1; }
+.pelicula-fecha .mes { font-size: .72rem; letter-spacing: .18em; color: var(--lima); font-weight: 700; }
+
+.pelicula-etiqueta {
+  display: inline-block; margin: 0 0 .5rem; font-size: .7rem; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase;
+  background: var(--lima); color: var(--verde-900); padding: .25rem .7rem; border-radius: 999px;
+}
+.pelicula-titulo { font-size: clamp(1.3rem, 3vw, 1.7rem); color: var(--verde-900); }
+.pelicula-datos { margin: .45rem 0 .6rem; font-size: .87rem; font-weight: 600; color: var(--verde-500); }
+.pelicula-sinopsis { margin: 0 0 .9rem; color: var(--texto-suave); font-size: .96rem; }
+.pelicula-genero {
+  display: inline-block; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--texto-suave); background: var(--crema-2); padding: .3rem .75rem; border-radius: 999px;
+}
+
+.pelicula.destacada { background: linear-gradient(135deg, #fff, #fbfdf4); border-color: var(--lima); }
+
+.cartelera-nota {
+  margin: 2rem 0 0; text-align: center; color: var(--texto-suave);
+  background: #fff; border: 1px dashed var(--verde-300); border-radius: var(--radio);
+  padding: 1.2rem 1.5rem;
+}
+.cartelera-nota a { font-weight: 700; }
+
+/* ---------- Manifiesto ---------- */
+.seccion-oscura {
+  background:
+    radial-gradient(700px 400px at 10% 0%, rgba(182, 224, 74, .14), transparent 65%),
+    var(--verde-900);
+  color: var(--crema);
+}
+.seccion-oscura .seccion-titulo { color: var(--crema); }
+.seccion-oscura .seccion-ojo { color: var(--lima); }
+
+.manifiesto { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+.principio {
+  background: rgba(246, 244, 236, .05);
+  border: 1px solid rgba(246, 244, 236, .14);
+  border-radius: var(--radio); padding: 1.7rem 1.5rem;
+  transition: background .25s, transform .25s;
+}
+.principio:hover { background: rgba(246, 244, 236, .1); transform: translateY(-4px); }
+.principio-num { font-family: var(--fuente-titulo); color: var(--lima); font-size: .9rem; letter-spacing: .1em; }
+.principio h3 { font-size: 1.2rem; margin: .7rem 0 .6rem; color: #fff; }
+.principio p { margin: 0; color: rgba(246, 244, 236, .76); font-size: .94rem; }
+
+/* ---------- Contacto ---------- */
+.contacto-inner { text-align: center; }
+.contacto-inner .seccion-cabecera { margin-inline: auto; }
+
+.contacto-tarjetas {
+  display: grid; gap: 1.2rem;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  max-width: 860px; margin-inline: auto;
+}
+
+.contacto-tarjeta {
+  display: flex; flex-direction: column; gap: .3rem; align-items: center;
+  text-decoration: none; color: inherit;
+  background: #fff; border: 1px solid var(--borde); border-radius: var(--radio);
+  padding: 1.9rem 1.3rem; box-shadow: var(--sombra);
+  transition: transform .25s, border-color .25s;
+}
+.contacto-tarjeta:hover { transform: translateY(-5px); border-color: var(--verde-400); }
+.contacto-icono { font-size: 1.9rem; }
+.contacto-nombre { font-family: var(--fuente-titulo); color: var(--verde-900); font-size: 1.05rem; }
+.contacto-valor { font-size: .87rem; color: var(--texto-suave); }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--verde-900); color: rgba(246, 244, 236, .72); padding: 2.6rem 0; }
+.footer-inner { display: flex; flex-direction: column; align-items: center; gap: .6rem; text-align: center; }
+.footer-marca { display: flex; align-items: center; gap: .7rem; color: var(--crema); }
+.footer-marca strong { font-family: var(--fuente-titulo); display: block; font-size: .95rem; }
+.footer-marca small { color: var(--lima); letter-spacing: .14em; text-transform: uppercase; font-size: .7rem; }
+.footer-descriptor { font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; margin: .4rem 0 0; }
+.footer-legal { font-size: .84rem; margin: 0; opacity: .8; }
+
+/* ---------- Animación de entrada ---------- */
+.revelar { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+.revelar.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .revelar { opacity: 1; transform: none; transition: none; }
+  * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .menu-btn { display: flex; }
+
+  .nav {
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; gap: 0;
+    background: var(--crema); border-bottom: 1px solid var(--borde);
+    padding: .5rem 1.25rem 1rem;
+    display: none;
+  }
+  .nav.abierto { display: flex; }
+  .nav a { padding: .8rem 0; border-bottom: 1px solid var(--borde); }
+  .nav a:last-child { border-bottom: 0; }
+
+  .pelicula { grid-template-columns: 1fr; gap: 1rem; }
+  .pelicula-fecha { flex-direction: row; gap: .5rem; min-height: 0; width: fit-content; padding: .5rem 1rem; }
+  .pelicula-fecha .dia { font-size: 1.35rem; }
+}
