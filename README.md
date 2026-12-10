@@ -35,11 +35,18 @@ No hay build: basta abrir `index.html` en el navegador, o servirlo:
 npx serve .
 ```
 
-## Publicar en GitHub Pages
+## Publicar
 
-1. Sube los archivos al repositorio.
-2. En **Settings → Pages**, elige *Deploy from a branch* y la rama `main` / raíz `/`.
-3. El sitio quedará en `https://neoeliecer.github.io/cineclublenteverdemanongo/`.
+El repositorio está conectado a **Cloudflare Workers & Pages** (producción):
+
+- URL: `https://cineclublenteverdemanongo.matrixpaginas.workers.dev`
+- Cada `git push` a `main` genera un despliegue automático.
+
+Si agregas un dominio propio en *Workers & Pages → Domains*, actualiza las URLs en:
+
+- `robots.txt`
+- `sitemap.xml`
+- `index.html` → bloque `<script type="application/ld+json">` (campo `url`)
 
 ## Identidad de marca
 
