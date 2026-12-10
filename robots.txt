@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://neoeliecer.github.io/cineclublenteverdemanongo/sitemap.xml

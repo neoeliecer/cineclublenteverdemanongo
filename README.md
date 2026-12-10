@@ -12,6 +12,11 @@ Sitio web del cineclub **Lente Verde Mañongo — Cineclub DocuLab**, en Mañong
 | Cartelera / próximas funciones | `index.html` → `#cartelera` |
 | Manifiesto DocuLab | `index.html` → `#manifiesto` |
 | Contacto (WhatsApp, Telegram, Instagram) | `index.html` → `#contacto` |
+| SEO local (datos estructurados) | `index.html` → `<script type="application/ld+json">` |
+| Indexación | `robots.txt`, `sitemap.xml` |
+
+> **Importante:** las fechas y películas de la cartelera son un ejemplo de programación.
+> Reemplázalas por tu agenda real antes de publicar.
 
 ## Cómo editar
 
