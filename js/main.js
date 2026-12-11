@@ -28,7 +28,7 @@
   if (anio) anio.textContent = new Date().getFullYear();
 
   // --- Aparición suave al desplazar ---
-  var elementos = document.querySelectorAll('.pelicula, .principio, .contacto-tarjeta, .seccion-cabecera');
+  var elementos = document.querySelectorAll('.pelicula, .propuesta, .principio, .contacto-tarjeta, .seccion-cabecera');
 
   if ('IntersectionObserver' in window) {
     var observador = new IntersectionObserver(function (entradas) {

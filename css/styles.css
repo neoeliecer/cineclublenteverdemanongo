@@ -210,6 +210,47 @@ h1, h2, h3 { font-family: var(--fuente-titulo); font-weight: 400; line-height: 1
 }
 .cartelera-nota a { font-weight: 700; }
 
+/* ---------- Propuestas (sin fecha) ---------- */
+.propuestas { margin-top: clamp(2.6rem, 6vw, 4.2rem); }
+
+.propuestas-cabecera { max-width: 640px; margin-bottom: 1.7rem; }
+.propuestas-titulo { font-size: clamp(1.4rem, 3.6vw, 2rem); color: var(--verde-900); }
+.propuestas-bajada { margin: .7rem 0 0; color: var(--texto-suave); font-size: .97rem; }
+
+.propuestas-lista {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.propuesta {
+  display: flex; flex-direction: column; align-items: flex-start;
+  background: #fff;
+  border: 1px dashed var(--borde);
+  border-radius: var(--radio);
+  padding: 1.3rem 1.3rem 1.4rem;
+  transition: transform .25s, border-color .25s, border-style .25s;
+}
+.propuesta:hover {
+  transform: translateY(-4px);
+  border-color: var(--verde-400);
+  border-style: solid;
+}
+
+.propuesta-genero {
+  font-size: .68rem; letter-spacing: .13em; text-transform: uppercase;
+  color: var(--verde-500); font-weight: 700;
+}
+.propuesta-titulo { font-size: 1.15rem; color: var(--verde-900); margin: .55rem 0 .45rem; }
+.propuesta-nota { margin: 0 0 1rem; font-size: .9rem; color: var(--texto-suave); }
+
+.propuesta-estado {
+  margin-top: auto;
+  font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--texto-suave); background: var(--crema-2);
+  padding: .28rem .7rem; border-radius: 999px;
+}
+
 /* ---------- Manifiesto ---------- */
 .seccion-oscura {
   background:
