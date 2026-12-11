@@ -20,27 +20,53 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Lente Verde Mañongo",
-  "alternateName": "Cineclub DocuLab",
-  "description": "Cineclub documental, tecnológico y humanista en Mañongo, Valencia, Carabobo. Mirada ecológica, tecnología humana y cartelera abierta donde todos proponen y eligen la película.",
-  "slogan": "Documental · Tecnología humana · Ecología · Cartelera abierta",
-  "url": "https://cineclublenteverdemanongo.matrixpaginas.workers.dev/",
-  "sameAs": ["https://instagram.com/lenteverdemanongo"],
-  "location": {
-    "@type": "Place",
-    "name": "Mañongo",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Mañongo",
-      "addressRegion": "Valencia",
-      "addressCountry": "VE"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://cineclublenteverdemanongo.matrixpaginas.workers.dev/#cineclub",
+      "name": "Lente Verde Mañongo",
+      "alternateName": "Cineclub DocuLab",
+      "description": "Cineclub documental, tecnológico y humanista en Mañongo, Valencia, Carabobo. Mirada ecológica, tecnología humana y cartelera abierta donde todos proponen y eligen la película.",
+      "slogan": "Documental · Tecnología humana · Ecología · Cartelera abierta",
+      "url": "https://cineclublenteverdemanongo.matrixpaginas.workers.dev/",
+      "sameAs": ["https://instagram.com/lenteverdemanongo"],
+      "location": {
+        "@type": "Place",
+        "name": "Mañongo",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mañongo",
+          "addressRegion": "Valencia",
+          "addressCountry": "VE"
+        }
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Valencia, Carabobo"
+      }
+    },
+    {
+      "@type": "Event",
+      "name": "Minority Report · Lente Verde Mañongo",
+      "description": "Función abierta del Cineclub DocuLab: proyección de Minority Report (Spielberg) y conversación después de la película.",
+      "startDate": "2026-12-13T19:00:00-04:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@type": "Place",
+        "name": "Mañongo",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mañongo",
+          "addressRegion": "Valencia",
+          "addressCountry": "VE"
+        }
+      },
+      "organizer": {
+        "@id": "https://cineclublenteverdemanongo.matrixpaginas.workers.dev/#cineclub"
+      }
     }
-  },
-  "areaServed": {
-    "@type": "City",
-    "name": "Valencia, Carabobo"
-  }
+  ]
 }
 </script>
 </head>
@@ -110,10 +136,10 @@
   <section class="seccion" id="cartelera">
     <div class="contenedor">
       <header class="seccion-cabecera">
-        <p class="seccion-ojo">Próximas funciones</p>
+        <p class="seccion-ojo">Próxima función</p>
         <h2 class="seccion-titulo">Cartelera abierta</h2>
         <p class="seccion-bajada">
-          Cuatro encuentros, cuatro miradas. La fecha es el compromiso;
+          Una función, una película. Nos vemos este domingo en Mañongo;
           la conversación después de la función es la verdadera película.
         </p>
       </header>
@@ -121,71 +147,25 @@
       <!--
         EDITAR AQUÍ: cambia títulos, fechas y sinopsis por los de tu programación real.
         Cada tarjeta = una función. Para agregar más, duplica un <article class="pelicula">.
+        Si cambias la fecha, actualiza también el bloque Event en el JSON-LD del <head>.
       -->
       <div class="cartelera">
 
         <article class="pelicula destacada">
           <div class="pelicula-fecha" aria-hidden="true">
-            <span class="dia">18</span>
+            <span class="dia">13</span>
             <span class="mes">DIC</span>
           </div>
           <div class="pelicula-cuerpo">
-            <p class="pelicula-etiqueta">Apertura de temporada</p>
-            <h3 class="pelicula-titulo">Demain</h3>
-            <p class="pelicula-datos">Viernes · 6:30 p. m. · Mañongo</p>
+            <p class="pelicula-etiqueta">Función de este domingo</p>
+            <h3 class="pelicula-titulo">Minority Report</h3>
+            <p class="pelicula-datos">Domingo 13 de diciembre · 7:00 p. m. · Mañongo</p>
             <p class="pelicula-sinopsis">
-              Veinte países, una pregunta: ¿cómo puede funcionar el mundo de otra manera?
-              Una radiografía optimista de soluciones locales que ya están en marcha.
+              En 2054 la policía detiene a los criminales antes de que delincan.
+              Spielberg plantea una pregunta que no pasa de moda:
+              ¿puede la tecnología decidir por nosotros quién es culpable?
             </p>
-            <span class="pelicula-genero">Ecología · Sociedad</span>
-          </div>
-        </article>
-
-        <article class="pelicula">
-          <div class="pelicula-fecha" aria-hidden="true">
-            <span class="dia">08</span>
-            <span class="mes">ENE</span>
-          </div>
-          <div class="pelicula-cuerpo">
-            <h3 class="pelicula-titulo">The Biggest Little Farm</h3>
-            <p class="pelicula-datos">Viernes · 6:30 p. m. · Mañongo</p>
-            <p class="pelicula-sinopsis">
-              Ocho años transformando 80 hectáreas de tierra agotada en una granja
-              viva. La naturaleza como maestra paciente.
-            </p>
-            <span class="pelicula-genero">Ecología · Agricultura</span>
-          </div>
-        </article>
-
-        <article class="pelicula">
-          <div class="pelicula-fecha" aria-hidden="true">
-            <span class="dia">22</span>
-            <span class="mes">ENE</span>
-          </div>
-          <div class="pelicula-cuerpo">
-            <h3 class="pelicula-titulo">Coded Bias</h3>
-            <p class="pelicula-datos">Viernes · 6:30 p. m. · Mañongo</p>
-            <p class="pelicula-sinopsis">
-              Cuando los algoritmos nos clasifican, ¿quién decide qué es justo?
-              Tecnología humana: la cara oculta de la inteligencia artificial.
-            </p>
-            <span class="pelicula-genero">Tecnología · Derechos</span>
-          </div>
-        </article>
-
-        <article class="pelicula">
-          <div class="pelicula-fecha" aria-hidden="true">
-            <span class="dia">05</span>
-            <span class="mes">FEB</span>
-          </div>
-          <div class="pelicula-cuerpo">
-            <h3 class="pelicula-titulo">La Ciudad Oculta</h3>
-            <p class="pelicula-datos">Viernes · 6:30 p. m. · Mañongo</p>
-            <p class="pelicula-sinopsis">
-              Voces del barrio que rara vez llegan a la pantalla. Documental
-              de cercanía para abrir la conversación sobre nuestro propio territorio.
-            </p>
-            <span class="pelicula-genero">Territorio · Memoria</span>
+            <span class="pelicula-genero">Ciencia ficción · Tecnología humana</span>
           </div>
         </article>
 
